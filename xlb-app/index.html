@@ -1,117 +1,174 @@
 <!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'>
-<meta name='viewport' content='width=device-width,initial-scale=1,maximum-scale=5'>
+<meta name='viewport' content='width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover'>
 <meta name='theme-color' content='#2563eb'>
+<meta name='mobile-web-app-capable' content='yes'>
+<meta name='apple-mobile-web-app-capable' content='yes'>
+<meta name='apple-mobile-web-app-status-bar-style' content='default'>
 <link rel='manifest' href='./manifest.json'>
-<link rel='icon' href='./icon.svg'>
+<link rel='icon' type='image/png' sizes='192x192' href='./icon-192.png'>
+<link rel='apple-touch-icon' sizes='192x192' href='./icon-192.png'>
 <title>XLBooster Live App</title><style>
 :root{--bg:#f1f5f9;--card:#ffffff;--txt:#0f172a;--mut:#64748b;--pri:#2563eb;--brd:#e2e8f0;--chip:#eff6ff}
 body.dark{--bg:#0f172a;--card:#1e293b;--txt:#f8fafc;--mut:#94a3b8;--pri:#3b82f6;--brd:#334155;--chip:#1e3a8a}
-*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
-body{margin:0;background:var(--bg);color:var(--txt);padding-bottom:72px}
-.hdr{position:sticky;top:0;z-index:20;background:var(--pri);color:#fff;padding:12px 16px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--txt);padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+.hdr{position:sticky;top:0;z-index:20;background:var(--pri);color:#fff;padding:12px 14px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
 .hdr-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .title{font-size:17px;font-weight:700;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sub{font-size:11px;opacity:.9;margin-top:2px}
-.btns{display:flex;gap:6px}
-.ibtn{background:rgba(255,255,255,.18);border:none;color:#fff;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer}
+.sub{font-size:11px;opacity:.92;margin-top:2px}
+.btns{display:flex;gap:6px;flex-shrink:0}
+.ibtn{background:rgba(255,255,255,.18);border:none;color:#fff;padding:7px 10px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;touch-action:manipulation}
 .wrap{max-width:1180px;margin:0 auto;padding:12px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-bottom:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px;margin-bottom:12px}
 .kpi{background:var(--card);border:1px solid var(--brd);border-radius:12px;padding:10px 12px}
 .kpi-l{font-size:11px;color:var(--mut);font-weight:600;text-transform:uppercase}.kpi-v{font-size:18px;font-weight:800;margin-top:3px;color:var(--pri)}
-.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.srch{flex:1;min-width:200px;padding:10px 14px;border-radius:10px;border:1px solid var(--brd);background:var(--card);color:var(--txt);font-size:14px;outline:none}
-.vbtn{padding:10px 12px;border-radius:10px;border:1px solid var(--brd);background:var(--card);color:var(--txt);font-weight:600;font-size:13px;cursor:pointer}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
-.card{background:var(--card);border:1px solid var(--brd);border-radius:12px;padding:12px 14px;cursor:pointer;transition:.15s}
-.card:hover{border-color:var(--pri);transform:translateY(-1px)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.srch{flex:1;min-width:190px;padding:11px 14px;border-radius:12px;border:1px solid var(--brd);background:var(--card);color:var(--txt);font-size:14px;outline:none}
+.vbtn{padding:10px 13px;border-radius:12px;border:1px solid var(--brd);background:var(--card);color:var(--txt);font-weight:600;font-size:13px;cursor:pointer;touch-action:manipulation}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px;-webkit-overflow-scrolling:touch}
+.chip{padding:6px 12px;border-radius:999px;border:1px solid var(--brd);background:var(--card);color:var(--txt);font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--brd);border-radius:14px;padding:13px 14px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.card:active{transform:scale(.99)}
 .c-head{font-weight:700;font-size:15px;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
-.c-row{display:flex;justify-content:space-between;font-size:12.5px;padding:3px 0;border-top:1px dashed var(--brd);gap:10px}
+.c-row{display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;border-top:1px dashed var(--brd);gap:10px}
 .c-k{color:var(--mut);flex-shrink:0}.c-v{font-weight:600;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tbl-box{overflow-x:auto;background:var(--card);border:1px solid var(--brd);border-radius:12px}
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px 12px;border-bottom:1px solid var(--brd);text-align:left;white-space:nowrap}
-th{background:var(--chip);color:var(--pri);position:sticky;top:0;font-weight:700;cursor:pointer}tr:hover td{background:var(--chip);cursor:pointer}
-.more{display:block;width:100%;margin-top:14px;padding:12px;border-radius:10px;border:none;background:var(--pri);color:#fff;font-weight:700;cursor:pointer}
-.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+th{background:var(--chip);color:var(--pri);position:sticky;top:0;font-weight:700}tr:hover td{background:var(--chip);cursor:pointer}
+.more{display:block;width:100%;margin-top:14px;padding:13px;border-radius:12px;border:none;background:var(--pri);color:#fff;font-weight:700;font-size:14px;cursor:pointer}
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--card);border-top:1px solid var(--brd);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -2px 10px rgba(0,0,0,.07)}
+.bitem{background:none;border:none;color:var(--mut);font-size:11px;font-weight:600;padding:4px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+.bitem span{font-size:17px;line-height:1}.bitem.actv{color:var(--pri)}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:14px;z-index:50}
 .modal{background:var(--card);color:var(--txt);border-radius:16px;max-width:480px;width:100%;max-height:85vh;overflow-y:auto;padding:18px;box-shadow:0 20px 40px rgba(0,0,0,.3)}
 .m-hdr{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--brd);padding-bottom:10px;margin-bottom:10px}
-.act{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:8px;background:var(--pri);color:#fff;text-decoration:none;font-size:12.5px;font-weight:600}
+.act{display:inline-block;margin:6px 6px 0 0;padding:9px 13px;border-radius:9px;background:var(--pri);color:#fff;text-decoration:none;font-size:13px;font-weight:600;border:none;cursor:pointer}
 .stat{font-size:12px;color:var(--mut);margin-bottom:8px;display:flex;justify-content:space-between}
+.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:8px 16px;border-radius:999px;font-size:12px;font-weight:600;display:none;z-index:60}
 </style></head><body>
-<div class='hdr'><div class='hdr-top'><div><h1 class='title' id='appTitle'>Loading App...</h1>
-<div class='sub' id='appSub'>Syncing with GitHub...</div></div>
-<div class='btns'><button class='ibtn' id='btnInstall' onclick='openInstall()'>Install / APK</button>
-<button class='ibtn' onclick='exportCsv()'>CSV</button>
+<div class='hdr'><div class='hdr-top'><div><h1 class='title' id='appTitle'>XLBooster App</h1>
+<div class='sub' id='appSub'>v2.0 | Syncing...</div></div>
+<div class='btns'><button class='ibtn' id='btnInstall' onclick='openInstall()'>Install</button>
 <button class='ibtn' onclick='toggleDark()'>Theme</button></div></div></div>
 <div class='wrap'><div class='kpis' id='kpiBox'></div>
 <div class='bar'><input class='srch' id='q' placeholder='Search across all columns...' oninput='debouncedFilter()'>
-<button class='vbtn' id='btnView' onclick='toggleView()'>View: Auto</button>
-<button class='vbtn' onclick='loadData(true)'>Refresh</button></div>
+<button class='vbtn' id='btnView' onclick='toggleView()'>View</button></div>
+<div class='chips' id='chipBox'></div>
 <div class='stat'><span id='matchStat'></span><span id='perfStat'></span></div>
 <div id='listRoot'></div><button class='more' id='btnMore' style='display:none' onclick='renderNext()'>Load More</button></div>
+<div class='bnav'>
+<button class='bitem actv' onclick='goHome()'><span>&#127968;</span>Home</button>
+<button class='bitem' onclick='focusSearch()'><span>&#128269;</span>Search</button>
+<button class='bitem' onclick='syncNow()'><span>&#128260;</span>Sync</button>
+<button class='bitem' onclick='toggleView()'><span>&#9638;</span>Layout</button>
+<button class='bitem' onclick='openInstall()'><span>&#9881;</span>App</button>
+</div>
 <div class='modal-bg' id='mBg' onclick='if(event.target===this)closeModal()'><div class='modal' id='mBody'></div></div>
+<div class='toast' id='toast'></div>
 <script>
-if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{});}
-let RAW={cols:[],kpis:[],rows:[]}, FILT=[], RENDERED=0, CHUNK=60, MODE=(window.innerWidth<760?'cards':'table'), DEFER_PROMPT=null, TIMER=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEFER_PROMPT=e;document.getElementById('btnInstall').textContent='Install App';});
-function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
-async function loadData(force){
-  const t0=performance.now();
-  try{
-    const r=await fetch('./data.json'+(force?'?t='+Date.now():''));
-    RAW=await r.json();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(function(){});}
+var RAW={cols:[],kpis:[],rows:[]},FILT=[],RENDERED=0,CHUNK=60,MODE=(window.innerWidth<760?'cards':'table'),DEFER_PROMPT=null,TIMER=null,CAT_COL=-1,CAT_VAL='';
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();DEFER_PROMPT=e;document.getElementById('btnInstall').textContent='Install App';});
+function esc(s){if(s===null||s===undefined)return '';return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function showToast(msg){var t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(function(){t.style.display='none';},2000);}
+function syncNow(){showToast('Syncing latest Excel data...');loadData(true);}
+function goHome(){CAT_VAL='';document.getElementById('q').value='';buildChips();applyFilter();window.scrollTo({top:0,behavior:'smooth'});}
+function focusSearch(){var el=document.getElementById('q');el.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){el.focus();},220);}
+function loadData(force){
+  var t0=Date.now();
+  fetch('./data.json'+(force?'?t='+Date.now():'')).then(function(r){return r.json();}).then(function(d){
+    RAW=d;
     document.getElementById('appTitle').textContent=RAW.title||'XLBooster App';
-    document.getElementById('appSub').textContent='Updated: '+(RAW.updated||'')+' | '+RAW.rows.length.toLocaleString()+' rows';
-    document.getElementById('kpiBox').innerHTML=(RAW.kpis||[]).map(k=>`<div class='kpi'><div class='kpi-l'>${esc(k.label)}</div><div class='kpi-v'>${esc(k.val)}</div></div>`).join('');
+    document.getElementById('appSub').textContent='v2.0 | '+(RAW.updated||'')+' | '+RAW.rows.length.toLocaleString()+' rows';
+    document.getElementById('kpiBox').innerHTML=(RAW.kpis||[]).map(function(k){return "<div class='kpi'><div class='kpi-l'>"+esc(k.label)+"</div><div class='kpi-v'>"+esc(k.val)+"</div></div>";}).join('');
+    detectCategoryCol();
+    buildChips();
     applyFilter();
-    document.getElementById('perfStat').textContent='Loaded in '+Math.round(performance.now()-t0)+'ms';
-  }catch(err){document.getElementById('appSub').textContent='Waiting for data.json (If first push, wait 60s & Refresh)';}
+    document.getElementById('perfStat').textContent=(Date.now()-t0)+'ms';
+    if(force)showToast('Data Updated!');
+  }).catch(function(){document.getElementById('appSub').textContent='v2.0 | Waiting for GitHub deploy... tap Sync';});
 }
+function detectCategoryCol(){
+  CAT_COL=-1; if(!RAW.cols||!RAW.rows.length)return;
+  for(var c=0;c<RAW.cols.length;c++){
+    var map={},cnt=0,ok=true;
+    for(var r=0;r<Math.min(RAW.rows.length,2000);r++){
+      var v=String(RAW.rows[r][c]||'').trim();
+      if(v&&!map[v]){map[v]=1;cnt++;if(cnt>15){ok=false;break;}}
+    }
+    if(ok&&cnt>=2&&cnt<=15){CAT_COL=c;break;}
+  }
+}
+function buildChips(){
+  var box=document.getElementById('chipBox'); if(CAT_COL<0){box.innerHTML='';return;}
+  var seen={},vals=[];
+  for(var r=0;r<RAW.rows.length;r++){var v=String(RAW.rows[r][CAT_COL]||'').trim();if(v&&!seen[v]){seen[v]=1;vals.push(v);if(vals.length>=15)break;}}
+  var h="<button class='chip "+(CAT_VAL===''?'on':'')+"' onclick='setCat(\"\")'>All</button>";
+  vals.forEach(function(v){h+="<button class='chip "+(CAT_VAL===v?'on':'')+"' data-v='"+esc(v)+"' onclick='setCat(this.getAttribute(\"data-v\"))'>"+esc(v)+"</button>";});
+  box.innerHTML=h;
+}
+function setCat(v){CAT_VAL=v;buildChips();applyFilter();}
 function debouncedFilter(){clearTimeout(TIMER);TIMER=setTimeout(applyFilter,140);}
 function applyFilter(){
-  const q=document.getElementById('q').value.trim().toLowerCase();
-  if(!q){FILT=RAW.rows;}else{FILT=RAW.rows.filter(r=>r.some(v=>String(v).toLowerCase().includes(q)));}
+  var q=document.getElementById('q').value.trim().toLowerCase();
+  FILT=RAW.rows.filter(function(r){
+    if(CAT_VAL!==''&&CAT_COL>=0&&String(r[CAT_COL]||'').trim()!==CAT_VAL)return false;
+    if(!q)return true;
+    for(var i=0;i<r.length;i++){if(String(r[i]).toLowerCase().indexOf(q)!==-1)return true;}
+    return false;
+  });
   RENDERED=0;document.getElementById('listRoot').innerHTML='';
-  document.getElementById('btnView').textContent='View: '+(MODE==='cards'?'Cards':'Table');
-  if(MODE==='table'){document.getElementById('listRoot').innerHTML=`<div class='tbl-box'><table><thead><tr>${RAW.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody id='tb'></tbody></table></div>`;}
-  else{document.getElementById('listRoot').innerHTML=`<div class='cards' id='cb'></div>`;}
+  document.getElementById('btnView').textContent=(MODE==='cards'?'Table View':'Card View');
+  if(MODE==='table'){document.getElementById('listRoot').innerHTML="<div class='tbl-box'><table><thead><tr>"+RAW.cols.map(function(col){return '<th>'+esc(col)+'</th>';}).join('')+"</tr></thead><tbody id='tb'></tbody></table></div>";}
+  else{document.getElementById('listRoot').innerHTML="<div class='cards' id='cb'></div>";}
   renderNext();
 }
 function renderNext(){
-  const slice=FILT.slice(RENDERED,RENDERED+CHUNK);
-  const base=RENDERED; RENDERED+=slice.length;
+  var slice=FILT.slice(RENDERED,RENDERED+CHUNK),base=RENDERED;RENDERED+=slice.length;
   if(MODE==='table'){
-    document.getElementById('tb').insertAdjacentHTML('beforeend',slice.map((r,i)=>`<tr onclick='openDetail(${base+i})'>${r.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join(''));
+    var rowsHtml=slice.map(function(r,i){return "<tr onclick='openDetail("+(base+i)+")'>"+r.map(function(v){return '<td>'+esc(v)+'</td>';}).join('')+'</tr>';}).join('');
+    document.getElementById('tb').insertAdjacentHTML('beforeend',rowsHtml);
   }else{
-    document.getElementById('cb').insertAdjacentHTML('beforeend',slice.map((r,i)=>`<div class='card' onclick='openDetail(${base+i})'><div class='c-head'><span>${esc(r[0]||'Record')}</span><span>#${base+i+1}</span></div>${RAW.cols.slice(1,5).map((col,idx)=>`<div class='c-row'><span class='c-k'>${esc(col)}</span><span class='c-v'>${esc(r[idx+1])}</span></div>`).join('')}</div>`).join(''));
+    var cardsHtml=slice.map(function(r,i){
+      var sub='';for(var k=1;k<Math.min(RAW.cols.length,5);k++){sub+="<div class='c-row'><span class='c-k'>"+esc(RAW.cols[k])+"</span><span class='c-v'>"+esc(r[k])+"</span></div>";}
+      return "<div class='card' onclick='openDetail("+(base+i)+")'><div class='c-head'><span>"+esc(r[0]||'Record')+"</span><span>#"+(base+i+1)+"</span></div>"+sub+'</div>';
+    }).join('');
+    document.getElementById('cb').insertAdjacentHTML('beforeend',cardsHtml);
   }
-  document.getElementById('matchStat').textContent=`Showing ${RENDERED.toLocaleString()} of ${FILT.length.toLocaleString()} rows`;
+  document.getElementById('matchStat').textContent='Showing '+RENDERED.toLocaleString()+' of '+FILT.length.toLocaleString();
   document.getElementById('btnMore').style.display=(RENDERED<FILT.length?'block':'none');
 }
 function toggleView(){MODE=(MODE==='cards'?'table':'cards');applyFilter();}
 function toggleDark(){document.body.classList.toggle('dark');}
 function openDetail(idx){
-  const r=FILT[idx]; if(!r)return;
-  let acts='';
-  r.forEach(v=>{const s=String(v);if(/^(\+?\d[\d\s-]{8,})$/.test(s))acts+=`<a class='act' href='tel:${s.replace(/\s+/g,'')}'>Call</a><a class='act' target='_blank' href='https://wa.me/${s.replace(/\D/g,'')}'>WhatsApp</a>`;
-  else if(s.includes('@')&&s.includes('.'))acts+=`<a class='act' href='mailto:${esc(s)}'>Email</a>`;});
-  document.getElementById('mBody').innerHTML=`<div class='m-hdr'><b>Record Details</b><button class='vbtn' onclick='closeModal()'>Close</button></div>${RAW.cols.map((col,i)=>`<div class='c-row'><span class='c-k'>${esc(col)}</span><span class='c-v'>${esc(r[i])}</span></div>`).join('')}<div style='margin-top:10px'>${acts}</div>`;
+  var r=FILT[idx];if(!r)return;var acts='';
+  r.forEach(function(v){var s=String(v||'');
+    if(/^(\+?\d[\d\s-]{8,})$/.test(s)){acts+="<a class='act' href='tel:"+s.replace(/\s+/g,'')+"'>Call</a><a class='act' target='_blank' href='https://wa.me/"+s.replace(/\D/g,'')+"'>WhatsApp</a>";}
+    else if(s.indexOf('@')>0&&s.indexOf('.')>0){acts+="<a class='act' href='mailto:"+esc(s)+"'>Email</a>";}
+    else if(/^https?:\/\//i.test(s)){acts+="<a class='act' target='_blank' href='"+esc(s)+"'>Open Link</a>";}
+  });
+  var rowsH=RAW.cols.map(function(col,i){return "<div class='c-row'><span class='c-k'>"+esc(col)+"</span><span class='c-v'>"+esc(r[i])+"</span></div>";}).join('');
+  document.getElementById('mBody').innerHTML="<div class='m-hdr'><b>Record #"+(idx+1)+"</b><button class='vbtn' onclick='closeModal()'>Close</button></div>"+rowsH+"<div style='margin-top:12px'>"+acts+"</div>";
   document.getElementById('mBg').style.display='flex';
 }
 function closeModal(){document.getElementById('mBg').style.display='none';}
-async function openInstall(){
-  if(DEFER_PROMPT){DEFER_PROMPT.prompt();await DEFER_PROMPT.userChoice;DEFER_PROMPT=null;return;}
-  const u=location.href;
-  document.getElementById('mBody').innerHTML=`<div class='m-hdr'><b>Install App / Build APK &amp; EXE</b><button class='vbtn' onclick='closeModal()'>Close</button></div>
-  <p style='font-size:13px;line-height:1.5'><b>1. Android Mobile:</b> Chrome Menu (&#8942;) &rarr; <b>Install app / Add to Home screen</b>.<br><br>
-  <b>2. iPhone:</b> Safari Share &rarr; <b>Add to Home Screen</b>.<br><br>
-  <b>3. Windows PC:</b> Edge/Chrome Address Bar &rarr; <b>Install Icon</b>.<br><br>
-  <b>4. Export APK / Windows Package:</b> Copy this App URL and paste on <a target='_blank' href='https://www.pwabuilder.com'>PWABuilder.com</a>.</p>
-  <input class='srch' style='width:100%' value='${esc(u)}' readonly onclick='this.select()'>`;
+function openInstall(){
+  if(DEFER_PROMPT){DEFER_PROMPT.prompt();DEFER_PROMPT.userChoice.then(function(){DEFER_PROMPT=null;});return;}
+  var u=location.href;
+  document.getElementById('mBody').innerHTML="<div class='m-hdr'><b>XLBooster App Tools (v2.0)</b><button class='vbtn' onclick='closeModal()'>Close</button></div>"+
+  "<div style='margin-bottom:12px'><button class='act' onclick='exportCsv()'>Download CSV</button><button class='act' onclick='syncNow();closeModal()'>Refresh Data</button></div>"+
+  "<p style='font-size:13px;line-height:1.5'><b>1. Mobile App (Android):</b> Chrome Menu (&vellip;) &rarr; <b>Install app</b>.<br><br>"+
+  "<b>2. iPhone:</b> Safari Share &rarr; <b>Add to Home Screen</b>.<br><br>"+
+  "<b>3. Windows PC:</b> Edge/Chrome Address Bar &rarr; <b>Install Icon</b>.<br><br>"+
+  "<b>4. APK / EXE Package:</b> Copy URL below &amp; open <a target='_blank' href='https://www.pwabuilder.com'>PWABuilder.com</a>.</p>"+
+  "<input class='srch' style='width:100%' value='"+esc(u)+"' readonly onclick='this.select()'>";
   document.getElementById('mBg').style.display='flex';
 }
 function exportCsv(){
-  const rows=[RAW.cols,...FILT].map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows],{type:'text/csv'}));a.download='xlbooster_export.csv';a.click();
+  var rows=[RAW.cols].concat(FILT).map(function(r){return r.map(function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"';}).join(',');}).join('\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows],{type:'text/csv'}));a.download='xlbooster_export.csv';a.click();
 }
 loadData(false);
 </script></body></html>
