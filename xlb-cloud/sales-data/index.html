@@ -1,53 +1,70 @@
 <!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'>
 <meta name='viewport' content='width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover'>
-<meta name='theme-color' content='#0f766e'>
-<meta name='mobile-web-app-capable' content='yes'>
+<meta name='theme-color' content='#0f766e'><meta name='mobile-web-app-capable' content='yes'>
 <link rel='manifest' href='./manifest.json'>
 <link rel='icon' type='image/png' sizes='192x192' href='./icon-192.png'>
 <link rel='apple-touch-icon' sizes='192x192' href='./icon-192.png'>
-<title>XLBooster Cloud SQL App</title><style>
+<title>XLBooster Cloud SQL v4.1</title><style>
 :root{--bg:#f1f5f9;--card:#fff;--txt:#0f172a;--mut:#64748b;--pri:#0f766e;--brd:#e2e8f0;--chip:#f0fdfa}
 body.dark{--bg:#0f172a;--card:#1e293b;--txt:#f8fafc;--mut:#94a3b8;--pri:#14b8a6;--brd:#334155;--chip:#134e4a}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
-body{margin:0;background:var(--bg);color:var(--txt);padding-bottom:78px;padding-bottom:calc(74px + env(safe-area-inset-bottom))}
-.hdr{position:sticky;top:0;z-index:20;background:var(--pri);color:#fff;padding:12px 14px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--txt);
+  padding-bottom:78px;padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+.hdr{position:sticky;top:0;z-index:20;background:var(--pri);color:#fff;
+  padding:12px 14px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
 .hdr-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .title{font-size:16px;font-weight:700;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sub{font-size:11px;opacity:.92;margin-top:2px}
-.btns{display:flex;gap:6px;flex-shrink:0}
-.ibtn{background:rgba(255,255,255,.18);border:none;color:#fff;padding:7px 10px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer}
+.sub{font-size:11px;opacity:.92;margin-top:2px}.btns{display:flex;gap:6px;flex-shrink:0}
+.ibtn{background:rgba(255,255,255,.18);border:none;color:#fff;
+  padding:7px 10px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer}
 .wrap{max-width:1180px;margin:0 auto;padding:12px}
 .kpis{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:12px}
 .kpi{flex:1 1 135px;background:var(--card);border:1px solid var(--brd);border-radius:12px;padding:10px 12px}
-.kpi-l{font-size:11px;color:var(--mut);font-weight:600;text-transform:uppercase}.kpi-v{font-size:18px;font-weight:800;margin-top:3px;color:var(--pri)}
+.kpi-l{font-size:11px;color:var(--mut);font-weight:600;text-transform:uppercase}
+.kpi-v{font-size:18px;font-weight:800;margin-top:3px;color:var(--pri)}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.srch{flex:1;min-width:180px;padding:11px 14px;border-radius:12px;border:1px solid var(--brd);background:var(--card);color:var(--txt);font-size:14px;outline:none}
-.vbtn{padding:10px 13px;border-radius:12px;border:1px solid var(--brd);background:var(--card);color:var(--txt);font-weight:600;font-size:13px;cursor:pointer}
+.srch{flex:1;min-width:180px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--brd);background:var(--card);color:var(--txt);font-size:14px;outline:none}
+.vbtn{padding:10px 13px;border-radius:12px;border:1px solid var(--brd);
+  background:var(--card);color:var(--txt);font-weight:600;font-size:13px;cursor:pointer}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}
-.chip{padding:6px 12px;border-radius:999px;border:1px solid var(--brd);background:var(--card);color:var(--txt);font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer}
+.chip{padding:6px 12px;border-radius:999px;border:1px solid var(--brd);
+  background:var(--card);color:var(--txt);font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer}
 .chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
 .cards{display:flex;flex-wrap:wrap;gap:10px}
 .card{flex:1 1 285px;background:var(--card);border:1px solid var(--brd);border-radius:14px;padding:13px 14px;cursor:pointer}
 .c-head{font-weight:700;font-size:15px;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
-.c-row{display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;border-top:1px dashed var(--brd);gap:10px}
+.c-row{display:flex;justify-content:space-between;font-size:12.5px;
+  padding:4px 0;border-top:1px dashed var(--brd);gap:10px}
 .c-k{color:var(--mut);flex-shrink:0}.c-v{font-weight:600;text-align:right;word-break:break-word}
 .tbl-box{overflow-x:auto;background:var(--card);border:1px solid var(--brd);border-radius:12px}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px 12px;border-bottom:1px solid var(--brd);text-align:left;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--brd);text-align:left;white-space:nowrap}
 th{background:var(--chip);color:var(--pri);font-weight:700}tr:hover td{background:var(--chip);cursor:pointer}
-.more{display:block;width:100%;margin-top:14px;padding:13px;border-radius:12px;border:none;background:var(--pri);color:#fff;font-weight:700;font-size:14px;cursor:pointer}
-.bnav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--card);border-top:1px solid var(--brd);display:flex;justify-content:space-around;padding:6px 4px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
-.bitem{background:none;border:none;color:var(--mut);font-size:11px;font-weight:600;padding:4px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+.more{display:block;width:100%;margin-top:14px;padding:13px;border-radius:12px;border:none;
+  background:var(--pri);color:#fff;font-weight:700;font-size:14px;cursor:pointer}
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--card);border-top:1px solid var(--brd);
+  display:flex;justify-content:space-around;padding:6px 4px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+.bitem{background:none;border:none;color:var(--mut);font-size:11px;font-weight:600;
+  padding:4px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
 .bitem span{font-size:17px;line-height:1}.bitem.actv{color:var(--pri)}
-.modal-bg{position:fixed;inset:0;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:14px;z-index:50}
-.modal{background:var(--card);color:var(--txt);border-radius:16px;max-width:520px;width:100%;max-height:85vh;overflow-y:auto;padding:18px}
-.m-hdr{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--brd);padding-bottom:10px;margin-bottom:10px}
-.act{display:inline-block;margin:6px 6px 0 0;padding:9px 13px;border-radius:9px;background:var(--pri);color:#fff;text-decoration:none;font-size:13px;font-weight:600;border:none;cursor:pointer}
+.modal-bg{position:fixed;inset:0;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);
+  display:none;align-items:center;justify-content:center;padding:14px;z-index:50}
+.modal{background:var(--card);color:var(--txt);border-radius:16px;
+  max-width:520px;width:100%;max-height:85vh;overflow-y:auto;padding:18px}
+.m-hdr{display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px solid var(--brd);padding-bottom:10px;margin-bottom:10px}
+.act{display:inline-block;margin:6px 6px 0 0;padding:9px 13px;border-radius:9px;
+  background:var(--pri);color:#fff;text-decoration:none;font-size:13px;font-weight:600;border:none;cursor:pointer}
 .stat{font-size:12px;color:var(--mut);margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.codebox{background:var(--bg);border:1px solid var(--brd);padding:8px;border-radius:8px;font-family:monospace;font-size:11px;word-break:break-all;margin-top:6px}
-.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:8px 16px;border-radius:999px;font-size:12px;font-weight:600;display:none;z-index:60}
+.codebox{background:var(--bg);border:1px solid var(--brd);padding:8px;border-radius:8px;
+  font-family:monospace;font-size:11px;word-break:break-all;margin-top:6px}
+.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;
+  padding:8px 16px;border-radius:999px;font-size:12px;font-weight:600;display:none;z-index:60}
 </style></head><body>
 <div class='hdr'><div class='hdr-top'><div><h1 class='title' id='appTitle'>XLBooster Cloud SQL</h1>
-<div class='sub' id='appSub'>Connecting to Supabase Cloud...</div></div>
+<div class='sub' id='appSub'>v4.1 | Connecting...</div></div>
 <div class='btns'><button class='ibtn' onclick='openCloudInfo()'>Cloud Info</button>
 <button class='ibtn' onclick='toggleDark()'>Theme</button></div></div></div>
 <div class='wrap'><div class='kpis' id='kpiBox'></div>
@@ -56,27 +73,23 @@ th{background:var(--chip);color:var(--pri);font-weight:700}tr:hover td{backgroun
 <div class='chips' id='chipBox'></div>
 <div class='stat'><span id='matchStat'></span><span id='perfStat'></span></div>
 <div id='listRoot'></div><button class='more' id='btnMore' style='display:none' onclick='loadNextPage()'>Load More (50)</button></div>
-<div class='bnav'>
-<button class='bitem actv' onclick='goHome()'><span>&#127968;</span>Home</button>
+<div class='bnav'><button class='bitem actv' onclick='goHome()'><span>&#127968;</span>Home</button>
 <button class='bitem' onclick='focusSearch()'><span>&#128269;</span>Search</button>
 <button class='bitem' onclick='refreshLive()'><span>&#128260;</span>Sync</button>
 <button class='bitem' onclick='toggleView()'><span>&#9638;</span>Layout</button>
-<button class='bitem' onclick='openCloudInfo()'><span>&#9729;</span>Cloud</button>
-</div>
+<button class='bitem' onclick='openCloudInfo()'><span>&#9729;</span>Cloud</button></div>
 <div class='modal-bg' id='mBg' onclick='if(event.target===this)closeModal()'><div class='modal' id='mBody'></div></div>
-<div class='toast' id='toast'></div>
-<script>
+<div class='toast' id='toast'></div><script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(function(){});}
-var CFG=null, META=null, COLS=[], ROWS=[], OFFSET=0, PAGE=50, TOTAL_MATCH=0, MODE=(window.innerWidth<760?'cards':'table'), CAT_VAL='', TIMER=null;
-var LAST_REQ='', LAST_MS=0, LAST_SYNC_AT='';
-function esc(s){if(s===null||s===undefined)return '';return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
-function showToast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(function(){t.style.display='none';},2200);}
-function sbHeaders(needCount){
-  var h={'apikey':CFG.anonKey,'Accept':'application/json'};
+var CFG=null,META=null,COLS=[],ROWS=[],OFFSET=0,PAGE=50,TOTAL_MATCH=0;
+var MODE=(window.innerWidth<760?'cards':'table'),CAT_VAL='',TIMER=null,LAST_REQ='',LAST_MS=0,LAST_SYNC_AT='';
+function esc(s){if(s===null||s===undefined)return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function showToast(m){var t=document.getElementById('toast');t.textContent=m;
+  t.style.display='block';setTimeout(function(){t.style.display='none';},2200);}
+function sbHeaders(countMode){var h={'apikey':CFG.anonKey,'Accept':'application/json'};
   if(CFG.anonKey.indexOf('eyJ')===0)h['Authorization']='Bearer '+CFG.anonKey;
-  if(needCount)h['Prefer']='count=exact';
-  return h;
-}
+  if(countMode)h['Prefer']='count='+countMode;return h;}
 function apiGet(url,hdrs,ok,fail){
   if(window.fetch){fetch(url,{headers:hdrs,cache:'no-store'}).then(function(r){
     var cr=r.headers.get('content-range')||'';
@@ -85,114 +98,120 @@ function apiGet(url,hdrs,ok,fail){
   }).catch(fail);return;}
   try{var x=new XMLHttpRequest();x.open('GET',url,true);
     for(var k in hdrs){if(hdrs.hasOwnProperty(k))x.setRequestHeader(k,hdrs[k]);}
-    x.onreadystatechange=function(){if(x.readyState===4){if(x.status>=200&&x.status<300){ok(JSON.parse(x.responseText),x.getResponseHeader('content-range')||'');}else{fail(new Error('HTTP '+x.status));}}};x.send();
+    x.onreadystatechange=function(){if(x.readyState===4){
+      if(x.status>=200&&x.status<300){ok(JSON.parse(x.responseText),x.getResponseHeader('content-range')||'');}
+      else{fail(new Error('HTTP '+x.status));}
+    }};x.send();
   }catch(e){fail(e);}
 }
 function initCloud(){
-  apiGet('./app_config.json?t='+Date.now(),{},function(cfg){
-    CFG=cfg; refreshLive();
-  },function(e){document.getElementById('appSub').textContent='Config load failed (wait 45s if first deploy)';});
+  apiGet('./app_config.json?t='+Date.now(),{},function(cfg){CFG=cfg;refreshLive();},
+    function(){document.getElementById('appSub').textContent='Waiting for deploy...';});
 }
-function refreshLive(){
-  if(!CFG)return; var t0=Date.now();
-  var mUrl=CFG.sbUrl+'/rest/v1/xlb_apps_meta?slug=eq.'+encodeURIComponent(CFG.slug)+'&select=*';
-  apiGet(mUrl,sbHeaders(false),function(arr){
-    if(!arr||!arr.length){document.getElementById('appSub').textContent='No metadata found in Supabase';return;}
-    META=arr[0]; COLS=JSON.parse(META.cols_json||'[]');
-    var kpis=JSON.parse(META.kpis_json||'[]');
+function refreshLive(){if(!CFG)return;var t0=Date.now();
+  var mu=CFG.sbUrl+'/rest/v1/xlb_apps_meta?slug=eq.'+encodeURIComponent(CFG.slug)+'&select=*';
+  apiGet(mu,sbHeaders(''),function(arr){
+    if(!arr||!arr.length){document.getElementById('appSub').textContent='No metadata yet';return;}
+    META=arr[0];COLS=JSON.parse(META.cols_json||'[]');var kpis=JSON.parse(META.kpis_json||'[]');
     document.getElementById('appTitle').textContent=META.title||'XLBooster Cloud';
-    document.getElementById('appSub').textContent='Cloud SQL | Synced: '+META.updated_at+' | Batch: '+META.sync_id;
-    document.getElementById('kpiBox').innerHTML=kpis.map(function(k){return "<div class='kpi'><div class='kpi-l'>"+esc(k.label)+"</div><div class='kpi-v'>"+esc(k.val)+"</div></div>";}).join('');
-    buildChips(); LAST_SYNC_AT=new Date().toLocaleTimeString(); resetAndQuery(t0);
-  },function(e){document.getElementById('appSub').textContent='Supabase Error: '+e.message;});
+    document.getElementById('appSub').textContent='v4.1 | Synced: '+META.updated_at+' | Batch: '+META.sync_id;
+    document.getElementById('kpiBox').innerHTML=kpis.map(function(k){
+      return "<div class='kpi'><div class='kpi-l'>"+esc(k.label)+"</div><div class='kpi-v'>"+esc(k.val)+"</div></div>";
+    }).join('');
+    buildChips();LAST_SYNC_AT=new Date().toLocaleTimeString();resetAndQuery(t0);
+  },function(e){document.getElementById('appSub').textContent='Error: '+e.message;});
 }
-function buildChips(){
-  var box=document.getElementById('chipBox'); if(!META||META.cat_col<0){box.innerHTML='';return;}
+function buildChips(){var box=document.getElementById('chipBox');
+  if(!META||META.cat_col<0){box.innerHTML='';return;}
   var vals=JSON.parse(META.cats_json||'[]');
-  var h="<button class='chip "+(CAT_VAL===''?'on':'')+"' onclick='setCat(\"\")'>All</button>";
-  vals.forEach(function(v){h+="<button class='chip "+(CAT_VAL===v?'on':'')+"' data-v='"+esc(v)+"' onclick='setCat(this.getAttribute(\"data-v\"))'>"+esc(v)+"</button>";});
-  box.innerHTML=h;
+  var h="<button class='chip "+(CAT_VAL===''?'on':'')+"' data-v='' onclick='setCat(this)'>All</button>";
+  vals.forEach(function(v){
+    h+="<button class='chip "+(CAT_VAL===v?'on':'')+"' data-v='"+esc(v)+"' onclick='setCat(this)'>"+esc(v)+"</button>";
+  });box.innerHTML=h;
 }
-function setCat(v){CAT_VAL=v;buildChips();resetAndQuery();}
-function debouncedFilter(){clearTimeout(TIMER);TIMER=setTimeout(function(){resetAndQuery();},260);}
-function resetAndQuery(extT0){
-  ROWS=[]; OFFSET=0; document.getElementById('listRoot').innerHTML='';
+function setCat(el){CAT_VAL=el.getAttribute('data-v')||'';buildChips();resetAndQuery();}
+function debouncedFilter(){clearTimeout(TIMER);TIMER=setTimeout(function(){resetAndQuery();},300);}
+function resetAndQuery(extT0){ROWS=[];OFFSET=0;document.getElementById('listRoot').innerHTML='';
   document.getElementById('btnView').textContent=(MODE==='cards'?'Table View':'Card View');
-  if(MODE==='table'){document.getElementById('listRoot').innerHTML="<div class='tbl-box'><table><thead><tr>"+COLS.map(function(col){return '<th>'+esc(col)+'</th>';}).join('')+"</tr></thead><tbody id='tb'></tbody></table></div>";}
-  else{document.getElementById('listRoot').innerHTML="<div class='cards' id='cb'></div>";}
+  if(MODE==='table'){
+    var th=COLS.map(function(col){return '<th>'+esc(col)+'</th>';}).join('');
+    document.getElementById('listRoot').innerHTML="<div class='tbl-box'><table><thead><tr>"+th+"</tr></thead><tbody id='tb'></tbody></table></div>";
+  }else{document.getElementById('listRoot').innerHTML="<div class='cards' id='cb'></div>";}
   loadNextPage(extT0);
 }
-function buildQueryUrl(){
-  var u=CFG.sbUrl+'/rest/v1/'+CFG.table+'?select=*&order=id.asc';
+function buildQueryUrl(){var u=CFG.sbUrl+'/rest/v1/'+CFG.table+'?select=*&order=id.asc';
   if(CAT_VAL!==''&&META&&META.cat_col>=0)u+='&c'+META.cat_col+'=eq.'+encodeURIComponent(CAT_VAL);
   var rawQ=document.getElementById('q').value.trim().replace(/[*(),]/g,' ');
-  if(rawQ){
-    var maxC=Math.min(COLS.length,15), parts=[];
+  if(rawQ){var maxC=Math.min(COLS.length,15),parts=[];
     for(var i=0;i<maxC;i++)parts.push('c'+i+'.ilike.*'+encodeURIComponent(rawQ)+'*');
-    u+='&or=('+parts.join(',')+')';
-  }
-  return u;
+    u+='&or=('+parts.join(',')+')';}return u;
 }
-function loadNextPage(extT0){
-  if(!CFG||!META)return; var t0=extT0||Date.now();
-  var u=buildQueryUrl(); LAST_REQ=u+' [Range: '+OFFSET+'-'+(OFFSET+PAGE-1)+']';
-  var h=sbHeaders(true); h['Range']=OFFSET+'-'+(OFFSET+PAGE-1);
-  apiGet(u,h,function(rows,cr){
-    LAST_MS=Date.now()-t0; LAST_SYNC_AT=new Date().toLocaleTimeString();
-    if(cr&&cr.indexOf('/')!==-1){var tot=parseInt(cr.split('/')[1],10);if(!isNaN(tot))TOTAL_MATCH=tot;}
+function loadNextPage(extT0){if(!CFG||!META)return;var t0=extT0||Date.now();
+  var rawQ=document.getElementById('q').value.trim();var isFiltered=(CAT_VAL!==''||rawQ!=='');
+  var cMode=(!isFiltered?'':(META.row_count>100000?'estimated':'exact'));
+  var u=buildQueryUrl();LAST_REQ=u+' [Range: '+OFFSET+'-'+(OFFSET+PAGE-1)+']';
+  var h=sbHeaders(cMode);h['Range']=OFFSET+'-'+(OFFSET+PAGE-1);
+  apiGet(u,h,function(rows,cr){LAST_MS=Date.now()-t0;LAST_SYNC_AT=new Date().toLocaleTimeString();
+    if(!isFiltered){TOTAL_MATCH=Number(META.row_count||0);}
+    else if(cr&&cr.indexOf('/')!==-1){var tot=parseInt(cr.split('/')[1],10);
+      TOTAL_MATCH=isNaN(tot)?(OFFSET+rows.length):tot;}
     else{TOTAL_MATCH=OFFSET+rows.length;}
-    var base=ROWS.length; ROWS=ROWS.concat(rows); OFFSET+=rows.length;
-    renderSlice(rows,base);
-    document.getElementById('matchStat').textContent='Loaded '+ROWS.length.toLocaleString()+' of '+TOTAL_MATCH.toLocaleString()+' matching rows (Cloud SQL)';
-    document.getElementById('perfStat').textContent='Server Query: '+LAST_MS+'ms';
+    var base=ROWS.length;ROWS=ROWS.concat(rows);OFFSET+=rows.length;renderSlice(rows,base);
+    document.getElementById('matchStat').textContent='Loaded '+ROWS.length.toLocaleString()+
+      ' of '+(isFiltered?'~':'')+TOTAL_MATCH.toLocaleString()+' rows (Cloud SQL)';
+    document.getElementById('perfStat').textContent='Query: '+LAST_MS+'ms';
     document.getElementById('btnMore').style.display=(rows.length>=PAGE&&ROWS.length<TOTAL_MATCH?'block':'none');
   },function(e){document.getElementById('matchStat').textContent='Query Error: '+e.message;});
 }
 function renderSlice(slice,base){
   if(MODE==='table'){
-    var html=slice.map(function(r,i){
-      var tds='';for(var k=0;k<COLS.length;k++)tds+='<td>'+esc(r['c'+k])+'</td>';
-      return "<tr onclick='openDetail("+(base+i)+")'>"+tds+'</tr>';
-    }).join('');
+    var html=slice.map(function(r,i){var tds='';
+      for(var k=0;k<COLS.length;k++)tds+='<td>'+esc(r['c'+k])+'</td>';
+      return "<tr onclick='openDetail("+(base+i)+")'>"+tds+'</tr>';}).join('');
     document.getElementById('tb').insertAdjacentHTML('beforeend',html);
   }else{
-    var cards=slice.map(function(r,i){
-      var sub='';for(var k=1;k<Math.min(COLS.length,5);k++){sub+="<div class='c-row'><span class='c-k'>"+esc(COLS[k])+"</span><span class='c-v'>"+esc(r['c'+k])+"</span></div>";}
-      return "<div class='card' onclick='openDetail("+(base+i)+")'><div class='c-head'><span>"+esc(r.c0||'Record')+"</span><span>#"+(r.id||(base+i+1))+"</span></div>"+sub+'</div>';
-    }).join('');
-    document.getElementById('cb').insertAdjacentHTML('beforeend',cards);
+    var cards=slice.map(function(r,i){var sub='';
+      for(var k=1;k<Math.min(COLS.length,5);k++){
+        sub+="<div class='c-row'><span class='c-k'>"+esc(COLS[k])+"</span><span class='c-v'>"+esc(r['c'+k])+"</span></div>";}
+      return "<div class='card' onclick='openDetail("+(base+i)+")'><div class='c-head'><span>"+
+        esc(r.c0||'Record')+"</span><span>#"+(r.id||(base+i+1))+"</span></div>"+sub+'</div>';
+    }).join('');document.getElementById('cb').insertAdjacentHTML('beforeend',cards);
   }
 }
 function toggleView(){MODE=(MODE==='cards'?'table':'cards');resetAndQuery();}
 function toggleDark(){document.body.classList.toggle('dark');}
 function goHome(){CAT_VAL='';document.getElementById('q').value='';buildChips();resetAndQuery();window.scrollTo(0,0);}
 function focusSearch(){var el=document.getElementById('q');el.scrollIntoView(true);setTimeout(function(){el.focus();},180);}
-function openDetail(idx){
-  var r=ROWS[idx];if(!r)return;var acts='';
-  var h='';for(var k=0;k<COLS.length;k++){var val=String(r['c'+k]||'');
+function openDetail(idx){var r=ROWS[idx];if(!r)return;var acts='',h='';
+  for(var k=0;k<COLS.length;k++){var val=String(r['c'+k]||'');
     h+="<div class='c-row'><span class='c-k'>"+esc(COLS[k])+"</span><span class='c-v'>"+esc(val)+"</span></div>";
-    if(/^(\+?\d[\d\s-]{8,})$/.test(val))acts+="<a class='act' href='tel:"+val.replace(/\s+/g,'')+"'>Call</a><a class='act' target='_blank' href='https://wa.me/"+val.replace(/\D/g,'')+"'>WhatsApp</a>";
-    else if(val.indexOf('@')>0&&val.indexOf('.')>0)acts+="<a class='act' href='mailto:"+esc(val)+"'>Email</a>";
+    if(/^(\+?\d[\d\s-]{8,})$/.test(val)){
+      acts+="<a class='act' href='tel:"+val.replace(/\s+/g,'')+"'>Call</a>";
+      acts+="<a class='act' target='_blank' href='https://wa.me/"+val.replace(/\D/g,'')+"'>WhatsApp</a>";}
+    else if(val.indexOf('@')>0&&val.indexOf('.')>0){acts+="<a class='act' href='mailto:"+esc(val)+"'>Email</a>";}
   }
-  document.getElementById('mBody').innerHTML="<div class='m-hdr'><b>Record #"+(r.id||(idx+1))+"</b><button class='vbtn' onclick='closeModal()'>Close</button></div>"+h+"<div style='margin-top:12px'>"+acts+"</div>";
+  document.getElementById('mBody').innerHTML="<div class='m-hdr'><b>Record #"+(r.id||(idx+1))+
+    "</b><button class='vbtn' onclick='closeModal()'>Close</button></div>"+h+"<div style='margin-top:12px'>"+acts+"</div>";
   document.getElementById('mBg').style.display='flex';
 }
-function openCloudInfo(){
-  if(!CFG)return;
-  var usedMb=(META&&META.db_mb)?META.db_mb:'?';
-  var h="<div class='m-hdr'><b>&#9729; Cloud SQL Source &amp; Diagnostics</b><button class='vbtn' onclick='closeModal()'>Close</button></div>";
-  h+="<div class='c-row'><span class='c-k'>Data Source</span><span class='c-v' style='color:var(--pri)'>Supabase Cloud SQL (Live)</span></div>";
-  h+="<div class='c-row'><span class='c-k'>Supabase Project</span><span class='c-v'>"+esc(CFG.projRef)+"</span></div>";
-  h+="<div class='c-row'><span class='c-k'>SQL Table Name</span><span class='c-v'>public."+esc(CFG.table)+"</span></div>";
-  h+="<div class='c-row'><span class='c-k'>GitHub App Path</span><span class='c-v'>/"+esc(CFG.ghPath)+"/ (UI Only)</span></div>";
-  h+="<div class='c-row'><span class='c-k'>Excel Upload Time</span><span class='c-v'>"+esc(META?META.updated_at:'-')+"</span></div>";
-  h+="<div class='c-row'><span class='c-k'>Upload Batch ID</span><span class='c-v'>"+esc(META?META.sync_id:'-')+"</span></div>";
-  h+="<div class='c-row'><span class='c-k'>DB Storage Used</span><span class='c-v'>"+esc(usedMb)+" MB / 500 MB</span></div>";
-  h+="<div class='c-row'><span class='c-k'>Last Browser Sync</span><span class='c-v'>"+esc(LAST_SYNC_AT)+" ("+LAST_MS+"ms)</span></div>";
-  h+="<div class='c-row'><span class='c-k'>Live DB Total Rows</span><span class='c-v'>"+esc(META?META.row_count:'-')+"</span></div>";
-  h+="<div style='margin-top:10px;font-size:11px;color:var(--mut)'><b>Last API Query Sent:</b></div><div class='codebox'>"+esc(LAST_REQ)+"</div>";
-  h+="<div style='margin-top:12px'><button class='act' onclick='refreshLive();closeModal();showToast(\"Refreshed from Cloud SQL!\")'>Re-Fetch Live DB Now</button></div>";
-  document.getElementById('mBody').innerHTML=h; document.getElementById('mBg').style.display='flex';
+function doReFetch(){refreshLive();closeModal();showToast('Refreshed from Cloud SQL!');}
+function addInfoRow(k,v,clr){var st=clr?" style='color:var(--pri)'":'';
+  return "<div class='c-row'><span class='c-k'>"+k+"</span><span class='c-v'"+st+">"+esc(v)+"</span></div>";}
+function openCloudInfo(){if(!CFG)return;var usedMb=(META&&META.db_mb)?META.db_mb:'?';
+  var h="<div class='m-hdr'><b>&#9729; Cloud SQL Diagnostics (v4.1)</b><button class='vbtn' onclick='closeModal()'>Close</button></div>";
+  h+=addInfoRow('Data Source','Supabase Cloud SQL (Live)',true);
+  h+=addInfoRow('Supabase Project',CFG.projRef,false);
+  h+=addInfoRow('SQL Table Name','public.'+CFG.table,false);
+  h+=addInfoRow('GitHub App Path','/'+CFG.ghPath+'/ (UI Only)',false);
+  h+=addInfoRow('Excel Upload Time',META?META.updated_at:'-',false);
+  h+=addInfoRow('Upload Batch ID',META?META.sync_id:'-',false);
+  h+=addInfoRow('DB Storage Used',usedMb+' MB / 500 MB',false);
+  h+=addInfoRow('Last Browser Sync',LAST_SYNC_AT+' ('+LAST_MS+'ms)',false);
+  h+=addInfoRow('Live DB Total Rows',META?META.row_count:'-',false);
+  h+="<div style='margin-top:10px;font-size:11px;color:var(--mut)'><b>Last API Query Sent:</b></div>";
+  h+="<div class='codebox'>"+esc(LAST_REQ)+"</div>";
+  h+="<div style='margin-top:12px'><button class='act' onclick='doReFetch()'>Re-Fetch Live DB Now</button></div>";
+  document.getElementById('mBody').innerHTML=h;document.getElementById('mBg').style.display='flex';
 }
 function closeModal(){document.getElementById('mBg').style.display='none';}
 initCloud();
