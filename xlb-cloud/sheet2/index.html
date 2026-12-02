@@ -1,0 +1,450 @@
+<!DOCTYPE html><html lang='en'><head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1,maximum-scale=5'>
+<meta name='theme-color' content='#0F766E'>
+<meta name='apple-mobile-web-app-capable' content='yes'>
+<link rel='manifest' href='./manifest.json'>
+<link rel='icon' href='./icon-192.png'>
+<link rel='apple-touch-icon' href='./icon-192.png'>
+<title>Sheet2 - XLB Cloud</title>
+<style>
+:root{--bg:#F4F7F9;--card:#FFFFFF;--txt:#0F172A;--sub:#64748B;
+  --brd:#E2E8F0;--pri:#0F766E;--pri2:#CCFBF1;--priT:#FFFFFF;}
+body.dark{--bg:#0B1120;--card:#131C31;--txt:#F1F5F9;--sub:#94A3B8;
+  --brd:#1E293B;--pri:#14B8A6;--pri2:#134E4A;--priT:#042F2E;}
+*{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{margin:0;background:var(--bg);color:var(--txt);padding-bottom:78px}
+.hdr{position:sticky;top:0;z-index:20;background:var(--pri);color:#fff;
+  padding:12px 16px;display:flex;align-items:center;justify-content:space-between;
+  gap:8px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.hdr-t{font-size:17px;font-weight:700;margin:0;line-height:1.2}
+.hdr-s{font-size:11px;opacity:.9;margin-top:2px}
+.hdr-btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.hbtn{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.3);
+  border-radius:10px;padding:7px 11px;font-size:12px;font-weight:600;cursor:pointer}
+.hbtn.ready{background:#fff;color:#0F766E;border-color:#fff}
+.wrap{max-width:1280px;margin:0 auto;padding:12px 14px}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px}
+.kpi-box{background:var(--card);border:1px solid var(--brd);border-radius:14px;
+  padding:12px 14px;box-shadow:0 1px 4px rgba(0,0,0,.04);transition:.2s}
+.kpi-box.filt{border-color:var(--pri);box-shadow:0 0 0 2px rgba(15,118,110,.15)}
+.kpi-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.kpi-lbl{font-size:11px;font-weight:700;color:var(--sub);text-transform:uppercase}
+.kpi-tag{font-size:9px;font-weight:700;background:var(--pri2);color:var(--pri);
+  padding:2px 6px;border-radius:99px}
+.kpi-val{font-size:21px;font-weight:800;color:var(--pri);margin-top:5px}
+.kpi-box.busy .kpi-val{opacity:.45}
+.bar{display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap}
+.s-wrap{flex:1;min-width:210px;position:relative;display:flex;align-items:center}
+#q{width:100%;padding:11px 36px 11px 14px;border-radius:12px;border:1px solid var(--brd);
+  background:var(--card);color:var(--txt);font-size:14px;outline:none}
+#q:focus{border-color:var(--pri)}
+#qClr{position:absolute;right:8px;background:none;border:none;color:var(--sub);
+  font-size:16px;cursor:pointer;display:none;padding:4px 6px}
+.btn{background:var(--card);color:var(--txt);border:1px solid var(--brd);
+  border-radius:11px;padding:10px 13px;font-size:13px;font-weight:600;cursor:pointer}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
+.chip{white-space:nowrap;padding:7px 14px;border-radius:99px;border:1px solid var(--brd);
+  background:var(--card);color:var(--txt);font-size:13px;font-weight:600;cursor:pointer}
+.chip.act{background:var(--pri);color:#fff;border-color:var(--pri)}
+.stat{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;
+  font-size:12px;color:var(--sub);margin:8px 0}
+.err{color:#DC2626;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--brd);border-radius:14px;
+  padding:13px;cursor:pointer;transition:.15s}
+.card:hover{border-color:var(--pri)}
+.c-title{font-size:15px;font-weight:700;margin-bottom:4px;color:var(--txt)}
+.c-badge{display:inline-block;background:var(--pri2);color:var(--pri);
+  font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;margin-bottom:8px}
+.c-kv{display:flex;justify-content:space-between;font-size:12px;padding:3px 0;
+  border-top:1px dashed var(--brd);gap:8px}
+.c-k{color:var(--sub)}.c-v{font-weight:600;text-align:right;word-break:break-word}
+.tbl-box{overflow-x:auto;background:var(--card);border:1px solid var(--brd);
+  border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:var(--pri2);color:var(--pri);text-align:left;padding:10px 12px;
+  font-weight:700;white-space:nowrap}
+td{padding:9px 12px;border-top:1px solid var(--brd);white-space:nowrap}
+tr:hover td{background:rgba(15,118,110,.05);cursor:pointer}
+#btnMore{display:none;width:100%;margin-top:14px;padding:13px;border-radius:12px;
+  background:var(--pri);color:#fff;border:none;font-size:14px;font-weight:700;cursor:pointer}
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:25;background:var(--card);
+  border-top:1px solid var(--brd);display:flex;justify-content:space-around;padding:7px 4px}
+.nb{background:none;border:none;color:var(--sub);font-size:11px;font-weight:600;
+  cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.nb span{font-size:17px}
+.m-bg{display:none;position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.5);
+  align-items:center;justify-content:center;padding:14px}
+.m-box{background:var(--card);color:var(--txt);width:100%;max-width:520px;
+  max-height:86vh;overflow-y:auto;border-radius:18px;padding:18px;
+  box-shadow:0 20px 50px rgba(0,0,0,.28)}
+.m-hdr{display:flex;justify-content:space-between;align-items:center;
+  padding-bottom:10px;border-bottom:1px solid var(--brd);margin-bottom:10px}
+.m-title{font-size:17px;font-weight:800;margin:0}
+.d-row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;
+  border-bottom:1px solid var(--brd);font-size:13px}
+.url-box{background:var(--bg);border:1px solid var(--brd);padding:9px;
+  border-radius:10px;font-family:monospace;font-size:11px;word-break:break-all;margin:8px 0}
+.act-btn{background:var(--pri);color:#fff;border:none;border-radius:11px;
+  padding:11px 15px;font-size:13px;font-weight:700;cursor:pointer;width:100%;margin-top:8px}
+.toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);z-index:60;
+  background:#0F172A;color:#fff;padding:9px 16px;border-radius:99px;font-size:12px;
+  font-weight:600;display:none}
+</style></head><body>
+<div class='hdr'><div>
+  <div class='hdr-t' id='appTitle'>Sheet2</div>
+  <div class='hdr-s' id='appSub'>Connecting Cloud SQL...</div>
+</div><div class='hdr-btns'>
+  <button id='btnInstall' class='hbtn' onclick='handleInstallClick()'>+ Install</button>
+  <button class='hbtn' onclick='openCloudInfo()'>Cloud Info</button>
+  <button class='hbtn' onclick='toggleDark()'>Theme</button>
+</div></div>
+<div class='wrap'>
+  <div class='kpi-grid' id='kpiGrid'></div>
+  <div class='bar'>
+    <div class='s-wrap'>
+      <input id='q' type='search' placeholder='Fast Cloud Search (e.g. TV, Mumbai)...'
+        oninput='onSearchInput()' onkeydown='if(event.key==="Enter")runNow()'>
+      <button id='qClr' onclick='clearSearch()'>&times;</button>
+    </div>
+    <button id='btnMode' class='btn' onclick='toggleView()'>Table View</button>
+    <button class='btn' onclick='dlCsv()'>CSV</button>
+  </div>
+  <div class='chips' id='chipBar'></div>
+  <div class='stat'><span id='statL'>Loading...</span><span id='statR'></span></div>
+  <div id='listRoot'></div>
+  <button id='btnMore' onclick='loadNextPage()'>Load Next 50 Rows</button>
+</div>
+<div class='bnav'>
+  <button class='nb' onclick='goHome()'><span>&#127968;</span>Home</button>
+  <button class='nb' onclick='focusSearch()'><span>&#128269;</span>Search</button>
+  <button class='nb' onclick='dlCsv()'><span>&#11015;</span>CSV</button>
+  <button class='nb' onclick='openInstall()'><span>&#128242;</span>Install</button>
+</div>
+<div class='m-bg' id='mBg' onclick='if(event.target===this)closeModal()'>
+  <div class='m-box'>
+    <div class='m-hdr'><h3 class='m-title' id='mTitle'>Details</h3>
+    <button class='btn' style='padding:5px 10px' onclick='closeModal()'>Close</button></div>
+    <div id='mBody'></div>
+  </div>
+</div><div class='toast' id='toast'></div>
+<script>
+var CFG=null, META=null, COLS=[], CATS=[], ROWS=[], OFFSET=0, PAGE=50;
+var TOTAL_MATCH=0, CAT_VAL='', MODE='cards', DEF_P=null, KPI_COLS=[];
+var Q_TMR=null, ROW_CTRL=null, KPI_CTRL=null, HAS_MORE=false;
+var LAST_URL='', LAST_MS=0, LAST_KPI_MS=0, KPI_ERR='', ROW_ERR='';
+window.addEventListener('beforeinstallprompt', function(e){
+  e.preventDefault(); DEF_P = e;
+  var b = document.getElementById('btnInstall'); if(b) b.classList.add('ready');
+});
+window.addEventListener('appinstalled', function(){
+  DEF_P = null; toast('App Installed!'); closeModal();
+});
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('./sw.js').catch(function(){});
+}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;')
+  .replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;
+  t.style.display='block';setTimeout(function(){t.style.display='none';},2400);}
+function fmtCount(v){var n=Number(v);if(!isFinite(n))return '0';
+  return Math.round(n).toLocaleString('en-IN');}
+function fmtNum(v){var n=Number(v);if(!isFinite(n))return '0';
+  var a=Math.abs(n),sg=n<0?'-':'';
+  if(a>=10000000)return sg+(a/10000000).toFixed(2)+' Cr';
+  if(a>=100000)return sg+(a/100000).toFixed(2)+' L';
+  if(Math.abs(n-Math.round(n))>0.001)return n.toLocaleString('en-IN',{maximumFractionDigits:2});
+  return Math.round(n).toLocaleString('en-IN');}
+function sbHdrs(extra){
+  var h={'apikey':CFG.anonKey};
+  if(CFG.anonKey.indexOf('eyJ')===0)h['Authorization']='Bearer '+CFG.anonKey;
+  if(extra)for(var k in extra)h[k]=extra[k];
+  return h;
+}
+async function initCloud(){
+  try{
+    var r1=await fetch('./config.json?t='+Date.now());
+    if(!r1.ok)throw new Error('config.json HTTP '+r1.status);
+    CFG=await r1.json();
+    var mu=CFG.sbUrl+'/rest/v1/xlb_apps_meta?app_slug=eq.'
+      +encodeURIComponent(CFG.appSlug)+'&select=*';
+    var r2=await fetch(mu,{headers:sbHdrs()});
+    if(!r2.ok)throw new Error('Meta HTTP '+r2.status);
+    var arr=await r2.json();
+    if(!arr||!arr.length)throw new Error('App meta missing');
+    META=arr[0];
+    COLS=JSON.parse(META.headers_json||'[]');
+    CATS=JSON.parse(META.cats_json||'[]');
+    META.kpis=JSON.parse(META.kpis_json||'[]');
+    KPI_COLS=JSON.parse(META.kpi_cols_json||'[]');
+    document.getElementById('appTitle').textContent=META.app_title||CFG.appTitle;
+    document.getElementById('appSub').textContent=
+      'Rows: '+fmtCount(META.row_count)+' | Live Cloud SQL';
+    buildChips();
+    resetAndQuery();
+  }catch(e){
+    document.getElementById('statL').innerHTML=
+      '<span class="err">'+esc(e.message)+'</span>';
+  }
+}
+function renderKpis(list,isFilt,isBusy){
+  var g=document.getElementById('kpiGrid');
+  if(!list||!list.length){g.innerHTML='';return;}
+  g.innerHTML=list.map(function(k,idx){
+    var cls='kpi-box'+(isFilt?' filt':'')+(isBusy?' busy':'');
+    var tag=isBusy?'Updating...':(isFilt?'Filtered':'');
+    var lbl=(isFilt&&idx===0)?'Matched Records':k.label;
+    var v=(idx===0||k.isCount)?fmtCount(k.val):fmtNum(k.val);
+    return '<div class="'+cls+'"><div class="kpi-top"><span class="kpi-lbl">'
+      +esc(lbl)+'</span>'+(tag?'<span class="kpi-tag">'+esc(tag)+'</span>':'')
+      +'</div><div class="kpi-val">'+esc(v)+'</div></div>';
+  }).join('');
+}
+function buildChips(){
+  var el=document.getElementById('chipBar');
+  var out=['<button class="chip'+(CAT_VAL===''?' act':'')+'" '+
+    'onclick="pickChip(\x27\x27)">All</button>'];
+  CATS.forEach(function(cv){
+    out.push('<button class="chip'+(CAT_VAL===cv?' act':'')+'" '+
+      'data-v="'+esc(cv)+'" onclick="pickChipAttr(this)">'+esc(cv)+'</button>');
+  });
+  el.innerHTML=out.join('');
+}
+function pickChip(v){CAT_VAL=v;buildChips();resetAndQuery();}
+function pickChipAttr(el){pickChip(el.getAttribute('data-v')||'');}
+function onSearchInput(){
+  var v=document.getElementById('q').value||'';
+  document.getElementById('qClr').style.display=v?'block':'none';
+  clearTimeout(Q_TMR);Q_TMR=setTimeout(resetAndQuery,320);
+}
+function runNow(){clearTimeout(Q_TMR);resetAndQuery();}
+function clearSearch(){document.getElementById('q').value='';
+  document.getElementById('qClr').style.display='none';resetAndQuery();}
+function goHome(){CAT_VAL='';document.getElementById('q').value='';
+  document.getElementById('qClr').style.display='none';buildChips();resetAndQuery();}
+function focusSearch(){var el=document.getElementById('q');
+  el.scrollIntoView({behavior:'smooth'});setTimeout(function(){el.focus();},250);}
+function getCleanQ(){
+  var v=document.getElementById('q').value||'';
+  return v.replace(/[*(),]/g,' ').trim();
+}
+function buildRowUrl(){
+  var sel=['id'];for(var i=0;i<COLS.length;i++)sel.push('c'+i);
+  var u=CFG.sbUrl+'/rest/v1/'+CFG.table+'?select='+sel.join(',')+'&order=id.asc';
+  if(CAT_VAL!==''&&Number(META.cat_col)>=0)
+    u+='&c'+META.cat_col+'=eq.'+encodeURIComponent(CAT_VAL);
+  var cq=getCleanQ();
+  if(cq){
+    var toks=cq.split(/\\s+/).filter(Boolean).slice(0,4);
+    if(toks.length===1){
+      u+='&_q=ilike.*'+encodeURIComponent(toks[0])+'*';
+    }else if(toks.length>1){
+      var ps=toks.map(function(t){return '_q.ilike.*'+encodeURIComponent(t)+'*';});
+      u+='&and=('+ps.join(',')+')';
+    }
+  }
+  return u;
+}
+function resetAndQuery(){
+  if(!CFG||!META)return;
+  if(ROW_CTRL)ROW_CTRL.abort();if(KPI_CTRL)KPI_CTRL.abort();
+  ROW_CTRL=new AbortController();
+  ROWS=[];OFFSET=0;HAS_MORE=false;LAST_KPI_MS=0;KPI_ERR='';ROW_ERR='';
+  document.getElementById('listRoot').innerHTML='';
+  document.getElementById('btnMore').style.display='none';
+  var cq=getCleanQ(),isFilt=!!(CAT_VAL!==''||cq!=='');
+  if(!isFilt){
+    TOTAL_MATCH=Number(META.row_count||0);
+    renderKpis(META.kpis,false,false);
+    loadNextPage(ROW_CTRL.signal);
+  }else{
+    TOTAL_MATCH=-1;
+    renderKpis(META.kpis,true,true);
+    KPI_CTRL=new AbortController();
+    loadNextPage(ROW_CTRL.signal);
+    loadFilteredKpis(cq,KPI_CTRL.signal);
+  }
+}
+async function loadNextPage(sig){
+  if(!CFG||!META)return;
+  var u=buildRowUrl(),t0=Date.now(),rng=OFFSET+'-'+(OFFSET+PAGE);
+  LAST_URL=u+' [Range: '+rng+']';
+  updateStat();
+  try{
+    var opts={headers:sbHdrs({'Range':rng})};
+    if(sig)opts.signal=sig;
+    var res=await fetch(u,opts);
+    if(!res.ok){var et=await res.text();throw new Error('HTTP '+res.status+': '+et);}
+    var data=await res.json();
+    LAST_MS=Date.now()-t0;
+    HAS_MORE=(data.length>PAGE);
+    var slice=HAS_MORE?data.slice(0,PAGE):data;
+    var base=ROWS.length;
+    slice.forEach(function(r){ROWS.push(r);});
+    OFFSET+=slice.length;
+    renderSlice(slice,base);
+    document.getElementById('btnMore').style.display=HAS_MORE?'block':'none';
+    updateStat();
+  }catch(e){
+    if(e&&e.name==='AbortError')return;
+    ROW_ERR=e.message;LAST_MS=Date.now()-t0;updateStat();
+  }
+}
+async function loadFilteredKpis(cq,sig){
+  var tk=Date.now();
+  var pay={p_table:CFG.table,p_cat_col:Number(META.cat_col),p_cat_val:CAT_VAL,
+    p_q:cq,p_s0:(KPI_COLS.length>0?KPI_COLS[0]:-1),
+    p_s1:(KPI_COLS.length>1?KPI_COLS[1]:-1),p_s2:(KPI_COLS.length>2?KPI_COLS[2]:-1)};
+  try{
+    var res=await fetch(CFG.sbUrl+'/rest/v1/rpc/xlb_app_kpi',{
+      method:'POST',headers:sbHdrs({'Content-Type':'application/json'}),
+      body:JSON.stringify(pay),signal:sig});
+    if(!res.ok){var et=await res.text();throw new Error('KPI HTTP '+res.status+': '+et);}
+    var d=await res.json();
+    LAST_KPI_MS=Date.now()-tk;
+    TOTAL_MATCH=Number(d.cnt||0);
+    var ks=[];var src=META.kpis||[];
+    ks.push({label:'Matched Records',val:TOTAL_MATCH,isCount:1});
+    if(src.length>1)ks.push({label:src[1].label,val:Number(d.s0||0),isCount:0});
+    if(src.length>2)ks.push({label:src[2].label,val:Number(d.s1||0),isCount:0});
+    if(src.length>3)ks.push({label:src[3].label,val:Number(d.s2||0),isCount:0});
+    renderKpis(ks,true,false);
+    updateStat();
+  }catch(e){
+    if(e&&e.name==='AbortError')return;
+    KPI_ERR=e.message;renderKpis(META.kpis,true,false);updateStat();
+  }
+}
+function updateStat(){
+  var l=document.getElementById('statL'),r=document.getElementById('statR');
+  if(ROW_ERR){l.innerHTML='<span class="err">'+esc(ROW_ERR)+'</span>';}
+  else if(!ROWS.length&&!LAST_MS){l.textContent='Searching Cloud SQL...';}
+  else if(TOTAL_MATCH>=0){l.textContent='Showing '+fmtCount(ROWS.length)+' of '+
+    fmtCount(TOTAL_MATCH)+' rows';}
+  else{l.textContent='Showing '+fmtCount(ROWS.length)+' rows (calculating total...)';}
+  var rParts=[];if(LAST_MS)rParts.push('Rows: '+LAST_MS+'ms');
+  if(LAST_KPI_MS)rParts.push('KPI: '+LAST_KPI_MS+'ms');
+  if(KPI_ERR)rParts.push('KPI Err');
+  r.textContent=rParts.join(' | ');
+}
+function renderSlice(slice,base){
+  var root=document.getElementById('listRoot');
+  if(!slice.length&&base===0){
+    root.innerHTML='<div style="padding:30px;text-align:center;color:var(--sub)">'+
+      'Koi matching record nahi mila.</div>';return;}
+  if(MODE==='table'){
+    if(base===0){
+      var th=COLS.map(function(h){return '<th>'+esc(h)+'</th>';}).join('');
+      root.innerHTML='<div class="tbl-box"><table><thead><tr>'+th+
+        '</tr></thead><tbody id="tbBody"></tbody></table></div>';
+    }
+    var tb=document.getElementById('tbBody');
+    var html=slice.map(function(row,i){
+      var tds=COLS.map(function(h,ci){return '<td>'+esc(row['c'+ci])+'</td>';}).join('');
+      return '<tr onclick="openDetail('+(base+i)+')">'+tds+'</tr>';
+    }).join('');
+    tb.insertAdjacentHTML('beforeend',html);
+  }else{
+    if(base===0)root.innerHTML='<div class="cards" id="crdBox"></div>';
+    var box=document.getElementById('crdBox'),cc=Number(META.cat_col);
+    var html=slice.map(function(row,i){
+      var kv='';for(var k=1;k<Math.min(COLS.length,6);k++){
+        if(k===cc)continue;
+        kv+='<div class="c-kv"><span class="c-k">'+esc(COLS[k])+'</span>'+
+          '<span class="c-v">'+esc(row['c'+k])+'</span></div>';
+      }
+      var bg=(cc>=0&&row['c'+cc])?'<span class="c-badge">'+esc(row['c'+cc])+'</span>':'';
+      return '<div class="card" onclick="openDetail('+(base+i)+')">'+
+        '<div class="c-title">'+esc(row.c0)+'</div>'+bg+kv+'</div>';
+    }).join('');
+    box.insertAdjacentHTML('beforeend',html);
+  }
+}
+function toggleView(){
+  MODE=(MODE==='cards'?'table':'cards');
+  document.getElementById('btnMode').textContent=(MODE==='cards'?'Table View':'Card View');
+  document.getElementById('listRoot').innerHTML='';
+  renderSlice(ROWS,0);
+}
+function toggleDark(){document.body.classList.toggle('dark');}
+function openDetail(idx){
+  var r=ROWS[idx];if(!r)return;
+  document.getElementById('mTitle').textContent=r.c0||'Row Details';
+  var h='';for(var k=0;k<COLS.length;k++){
+    h+='<div class="d-row"><span class="c-k">'+esc(COLS[k])+'</span>'+
+      '<span class="c-v">'+esc(r['c'+k])+'</span></div>';
+  }
+  document.getElementById('mBody').innerHTML=h;
+  document.getElementById('mBg').style.display='flex';
+}
+function openCloudInfo(){
+  if(!CFG||!META)return;
+  document.getElementById('mTitle').textContent='Cloud SQL Diagnostics';
+  var mb=(META.db_mb!=null)?META.db_mb:'?';
+  var h='';
+  h+='<div class="d-row"><span class="c-k">Table</span>'+
+    '<span class="c-v">public.'+esc(CFG.table)+'</span></div>';
+  h+='<div class="d-row"><span class="c-k">Upload Batch</span>'+
+    '<span class="c-v">'+esc(META.batch_id||'-')+'</span></div>';
+  h+='<div class="d-row"><span class="c-k">DB Storage</span>'+
+    '<span class="c-v">'+esc(mb)+' MB / 500 MB</span></div>';
+  h+='<div class="d-row"><span class="c-k">Total Rows</span>'+
+    '<span class="c-v">'+fmtCount(META.row_count)+'</span></div>';
+  h+='<div class="d-row"><span class="c-k">Timings</span>'+
+    '<span class="c-v">Rows '+LAST_MS+'ms | KPI '+LAST_KPI_MS+'ms</span></div>';
+  h+='<div style="font-size:12px;font-weight:700;margin-top:10px">Last Query URL:</div>';
+  h+='<div class="url-box">'+esc(LAST_URL)+'</div>';
+  h+='<button class="act-btn" onclick="closeModal();initCloud()">Re-Fetch Live DB</button>';
+  document.getElementById('mBody').innerHTML=h;
+  document.getElementById('mBg').style.display='flex';
+}
+function handleInstallClick(){
+  if(DEF_P){triggerPwa();}else{openInstall();}
+}
+async function triggerPwa(){
+  if(!DEF_P){toast('Browser menu se Add to Home Screen karein');return;}
+  DEF_P.prompt();await DEF_P.userChoice;DEF_P=null;
+}
+function copyAppUrl(){
+  var u=window.location.href.split('#')[0];
+  if(navigator.clipboard){navigator.clipboard.writeText(u);toast('Link Copied!');}
+  else{prompt('Copy link:',u);}
+}
+function openInstall(){
+  document.getElementById('mTitle').textContent='Install Mobile / Desktop App';
+  var u=window.location.href.split('#')[0];
+  var h='';
+  if(DEF_P){
+    h+='<button class="act-btn" onclick="triggerPwa()">1-Tap Install App Now</button>';
+  }else{
+    h+='<div class="d-row"><b>Android Chrome:</b><span>Menu (&#8942;) &rarr; Add to Home'+
+      ' screen / Install app</span></div>';
+    h+='<div class="d-row"><b>iPhone Safari:</b><span>Share &#8593; &rarr; Add to Home'+
+      ' Screen</span></div>';
+    h+='<div class="d-row"><b>Windows PC:</b><span>Address bar Install icon</span></div>';
+  }
+  h+='<div style="font-size:12px;font-weight:700;margin-top:12px">Mobile Link Share:</div>';
+  h+='<div class="url-box">'+esc(u)+'</div>';
+  h+='<button class="act-btn" onclick="copyAppUrl()">Copy Shareable App Link</button>';
+  h+='<button class="btn" style="width:100%;margin-top:8px" onclick="dlCsv()">'+
+    'Download Loaded Rows CSV ('+ROWS.length+')</button>';
+  document.getElementById('mBody').innerHTML=h;
+  document.getElementById('mBg').style.display='flex';
+}
+function dlCsv(){
+  if(!ROWS.length){toast('Koi row load nahi hai');return;}
+  var q=function(v){var s=String(v==null?'':v);
+    return /[,"\\n\\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
+  var out=[COLS.map(q).join(',')];
+  ROWS.forEach(function(r){
+    var row=[];for(var i=0;i<COLS.length;i++)row.push(q(r['c'+i]));
+    out.push(row.join(','));
+  });
+  var blob=new Blob(['\\uFEFF'+out.join('\\n')],{type:'text/csv;charset=utf-8;'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=(CFG?CFG.appSlug:'export')+'_filtered.csv';a.click();
+}
+function closeModal(){document.getElementById('mBg').style.display='none';}
+initCloud();
+</script></body></html>
