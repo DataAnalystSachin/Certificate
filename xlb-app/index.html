@@ -1,4 +1,4 @@
-<!DOCTYPE html><!-- XLB_PWA_V3 --><html lang='en'><head><meta charset='UTF-8'>
+<!DOCTYPE html><!-- XLB_PWA_V31 --><html lang='en'><head><meta charset='UTF-8'>
 <meta name='viewport' content='width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover'>
 <meta name='theme-color' content='#2563eb'>
 <meta name='mobile-web-app-capable' content='yes'>
@@ -10,45 +10,44 @@
 :root{--bg:#f1f5f9;--card:#ffffff;--txt:#0f172a;--mut:#64748b;--pri:#2563eb;--brd:#e2e8f0;--chip:#eff6ff}
 body.dark{--bg:#0f172a;--card:#1e293b;--txt:#f8fafc;--mut:#94a3b8;--pri:#3b82f6;--brd:#334155;--chip:#1e3a8a}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
-body{margin:0;background:var(--bg);color:var(--txt);padding-bottom:calc(74px + env(safe-area-inset-bottom))}
-.hdr{position:sticky;top:0;z-index:20;background:var(--pri);color:#fff;padding:12px 14px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+body{margin:0;background:#f1f5f9;background:var(--bg);color:#0f172a;color:var(--txt);padding-bottom:78px;padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+.hdr{position:sticky;top:0;z-index:20;background:#2563eb;background:var(--pri);color:#fff;padding:12px 14px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
 .hdr-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .title{font-size:17px;font-weight:700;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sub{font-size:11px;opacity:.92;margin-top:2px}
 .btns{display:flex;gap:6px;flex-shrink:0}
-.ibtn{background:rgba(255,255,255,.18);border:none;color:#fff;padding:7px 10px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;touch-action:manipulation}
+.ibtn{background:rgba(255,255,255,.18);border:none;color:#fff;padding:7px 10px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer}
 .wrap{max-width:1180px;margin:0 auto;padding:12px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px;margin-bottom:12px}
-.kpi{background:var(--card);border:1px solid var(--brd);border-radius:12px;padding:10px 12px}
-.kpi-l{font-size:11px;color:var(--mut);font-weight:600;text-transform:uppercase}.kpi-v{font-size:18px;font-weight:800;margin-top:3px;color:var(--pri)}
+.kpis{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:12px}
+.kpi{flex:1 1 135px;background:#fff;background:var(--card);border:1px solid #e2e8f0;border-color:var(--brd);border-radius:12px;padding:10px 12px}
+.kpi-l{font-size:11px;color:#64748b;color:var(--mut);font-weight:600;text-transform:uppercase}.kpi-v{font-size:18px;font-weight:800;margin-top:3px;color:#2563eb;color:var(--pri)}
 .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.srch{flex:1;min-width:190px;padding:11px 14px;border-radius:12px;border:1px solid var(--brd);background:var(--card);color:var(--txt);font-size:14px;outline:none}
-.vbtn{padding:10px 13px;border-radius:12px;border:1px solid var(--brd);background:var(--card);color:var(--txt);font-weight:600;font-size:13px;cursor:pointer;touch-action:manipulation}
+.srch{flex:1;min-width:180px;padding:11px 14px;border-radius:12px;border:1px solid var(--brd);background:var(--card);color:var(--txt);font-size:14px;outline:none}
+.vbtn{padding:10px 13px;border-radius:12px;border:1px solid var(--brd);background:var(--card);color:var(--txt);font-weight:600;font-size:13px;cursor:pointer}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px;-webkit-overflow-scrolling:touch}
 .chip{padding:6px 12px;border-radius:999px;border:1px solid var(--brd);background:var(--card);color:var(--txt);font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer}
 .chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:10px}
-.card{background:var(--card);border:1px solid var(--brd);border-radius:14px;padding:13px 14px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.04)}
-.card:active{transform:scale(.99)}
+.cards{display:flex;flex-wrap:wrap;gap:10px}
+.card{flex:1 1 285px;background:#fff;background:var(--card);border:1px solid var(--brd);border-radius:14px;padding:13px 14px;cursor:pointer}
 .c-head{font-weight:700;font-size:15px;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
 .c-row{display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;border-top:1px dashed var(--brd);gap:10px}
 .c-k{color:var(--mut);flex-shrink:0}.c-v{font-weight:600;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tbl-box{overflow-x:auto;background:var(--card);border:1px solid var(--brd);border-radius:12px}
 table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px 12px;border-bottom:1px solid var(--brd);text-align:left;white-space:nowrap}
-th{background:var(--chip);color:var(--pri);position:sticky;top:0;font-weight:700}tr:hover td{background:var(--chip);cursor:pointer}
+th{background:var(--chip);color:var(--pri);font-weight:700}tr:hover td{background:var(--chip);cursor:pointer}
 .more{display:block;width:100%;margin-top:14px;padding:13px;border-radius:12px;border:none;background:var(--pri);color:#fff;font-weight:700;font-size:14px;cursor:pointer}
-.bnav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--card);border-top:1px solid var(--brd);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -2px 10px rgba(0,0,0,.07)}
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;background:var(--card);border-top:1px solid var(--brd);display:flex;justify-content:space-around;padding:6px 4px;padding-bottom:calc(6px + env(safe-area-inset-bottom));box-shadow:0 -2px 10px rgba(0,0,0,.07)}
 .bitem{background:none;border:none;color:var(--mut);font-size:11px;font-weight:600;padding:4px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
 .bitem span{font-size:17px;line-height:1}.bitem.actv{color:var(--pri)}
-.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:14px;z-index:50}
-.modal{background:var(--card);color:var(--txt);border-radius:16px;max-width:480px;width:100%;max-height:85vh;overflow-y:auto;padding:18px;box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.modal-bg{position:fixed;inset:0;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:14px;z-index:50}
+.modal{background:var(--card);color:var(--txt);border-radius:16px;max-width:480px;width:100%;max-height:85vh;overflow-y:auto;padding:18px}
 .m-hdr{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--brd);padding-bottom:10px;margin-bottom:10px}
 .act{display:inline-block;margin:6px 6px 0 0;padding:9px 13px;border-radius:9px;background:var(--pri);color:#fff;text-decoration:none;font-size:13px;font-weight:600;border:none;cursor:pointer}
 .stat{font-size:12px;color:var(--mut);margin-bottom:8px;display:flex;justify-content:space-between}
 .toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:8px 16px;border-radius:999px;font-size:12px;font-weight:600;display:none;z-index:60}
 </style></head><body>
 <div class='hdr'><div class='hdr-top'><div><h1 class='title' id='appTitle'>XLBooster App</h1>
-<div class='sub' id='appSub'>v3.0 | Syncing...</div></div>
+<div class='sub' id='appSub'>v3.1 | Syncing...</div></div>
 <div class='btns'><button class='ibtn' id='btnInstall' onclick='openInstall()'>Install</button>
 <button class='ibtn' onclick='toggleDark()'>Theme</button></div></div></div>
 <div class='wrap'><div class='kpis' id='kpiBox'></div>
@@ -67,25 +66,30 @@ th{background:var(--chip);color:var(--pri);position:sticky;top:0;font-weight:700
 <div class='modal-bg' id='mBg' onclick='if(event.target===this)closeModal()'><div class='modal' id='mBody'></div></div>
 <div class='toast' id='toast'></div>
 <script>
-if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js?v=3').catch(function(){});}
+window.onerror=function(m){var el=document.getElementById('appSub');if(el)el.textContent='Error: '+m;};
+if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js?v=31').catch(function(){});}
 var RAW={cols:[],kpis:[],rows:[]},FILT=[],RENDERED=0,CHUNK=60,MODE=(window.innerWidth<760?'cards':'table'),DEFER_PROMPT=null,TIMER=null,CAT_COL=-1,CAT_VAL='';
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();DEFER_PROMPT=e;document.getElementById('btnInstall').textContent='Install App';});
 function esc(s){if(s===null||s===undefined)return '';return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 function showToast(msg){var t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(function(){t.style.display='none';},2000);}
 function syncNow(){showToast('Syncing latest Excel data...');loadData(true);}
-function goHome(){CAT_VAL='';document.getElementById('q').value='';buildChips();applyFilter();window.scrollTo({top:0,behavior:'smooth'});}
-function focusSearch(){var el=document.getElementById('q');el.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){el.focus();},220);}
+function goHome(){CAT_VAL='';document.getElementById('q').value='';buildChips();applyFilter();window.scrollTo(0,0);}
+function focusSearch(){var el=document.getElementById('q');el.scrollIntoView(true);setTimeout(function(){el.focus();},180);}
+function safeGetJson(u,ok,fail){
+  if(window.fetch){fetch(u).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(ok).catch(fail);return;}
+  try{var x=new XMLHttpRequest();x.open('GET',u,true);x.onreadystatechange=function(){if(x.readyState===4){if(x.status>=200&&x.status<300){try{ok(JSON.parse(x.responseText));}catch(e){fail(e);}}else{fail(new Error('HTTP '+x.status));}}};x.send();}catch(e){fail(e);}
+}
 function loadData(force){
   var t0=Date.now();
-  fetch('./data.json'+(force?'?t='+Date.now():'')).then(function(r){return r.json();}).then(function(d){
+  safeGetJson('./data.json'+(force?'?t='+Date.now():''),function(d){
     RAW=d;
     document.getElementById('appTitle').textContent=RAW.title||'XLBooster App';
-    document.getElementById('appSub').textContent='v3.0 | '+(RAW.updated||'')+' | '+RAW.rows.length.toLocaleString()+' rows';
+    document.getElementById('appSub').textContent='v3.1 | '+(RAW.updated||'')+' | '+RAW.rows.length.toLocaleString()+' rows';
     document.getElementById('kpiBox').innerHTML=(RAW.kpis||[]).map(function(k){return "<div class='kpi'><div class='kpi-l'>"+esc(k.label)+"</div><div class='kpi-v'>"+esc(k.val)+"</div></div>";}).join('');
     detectCategoryCol();buildChips();applyFilter();
     document.getElementById('perfStat').textContent=(Date.now()-t0)+'ms';
     if(force)showToast('Data Updated!');
-  }).catch(function(){document.getElementById('appSub').textContent='v3.0 | Tap Sync to retry';});
+  },function(){document.getElementById('appSub').textContent='v3.1 | Tap Sync to retry';});
 }
 function detectCategoryCol(){
   CAT_COL=-1; if(!RAW.cols||!RAW.rows.length)return;
@@ -154,12 +158,12 @@ function closeModal(){document.getElementById('mBg').style.display='none';}
 function openInstall(){
   if(DEFER_PROMPT){DEFER_PROMPT.prompt();DEFER_PROMPT.userChoice.then(function(){DEFER_PROMPT=null;});return;}
   var u=location.href;
-  document.getElementById('mBody').innerHTML="<div class='m-hdr'><b>XLBooster App Tools (v3.0)</b><button class='vbtn' onclick='closeModal()'>Close</button></div>"+
+  document.getElementById('mBody').innerHTML="<div class='m-hdr'><b>XLBooster App Tools (v3.1)</b><button class='vbtn' onclick='closeModal()'>Close</button></div>"+
   "<div style='margin-bottom:12px'><button class='act' onclick='exportCsv()'>Download CSV</button><button class='act' onclick='syncNow();closeModal()'>Refresh Data</button></div>"+
   "<p style='font-size:13px;line-height:1.5'><b>1. Mobile App (Android):</b> Chrome Menu (&vellip;) &rarr; <b>Install app</b>.<br><br>"+
-  "<b>2. iPhone:</b> Safari Share &rarr; <b>Add to Home Screen</b>.<br><br>"+
+  "<b>2. Old Android Phones (Android 7/8):</b> Agar 'Install app' crash de, toh <b>Samsung Internet</b> ya Chrome &rarr; <b>Add to Home screen (Create Shortcut)</b> use karein!<br><br>"+
   "<b>3. Windows PC:</b> Edge/Chrome Address Bar &rarr; <b>Install Icon</b>.<br><br>"+
-  "<b>4. APK / EXE Package:</b> Copy URL below &amp; open <a target='_blank' href='https://www.pwabuilder.com'>PWABuilder.com</a>.</p>"+
+  "<b>4. APK / EXE:</b> Copy URL &rarr; <a target='_blank' href='https://www.pwabuilder.com'>PWABuilder.com</a>.</p>"+
   "<input class='srch' style='width:100%' value='"+esc(u)+"' readonly onclick='this.select()'>";
   document.getElementById('mBg').style.display='flex';
 }
