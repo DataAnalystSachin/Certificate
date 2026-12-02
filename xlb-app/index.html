@@ -1,11 +1,11 @@
-<!DOCTYPE html><!-- XLB_PWA_V31 --><html lang='en'><head><meta charset='UTF-8'>
+<!DOCTYPE html><!-- XLB_PWA_V32 --><html lang='en'><head><meta charset='UTF-8'>
 <meta name='viewport' content='width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover'>
 <meta name='theme-color' content='#2563eb'>
 <meta name='mobile-web-app-capable' content='yes'>
 <meta name='apple-mobile-web-app-capable' content='yes'>
-<link rel='manifest' href='./manifest.json?v=3'>
-<link rel='icon' type='image/png' sizes='192x192' href='./icon-192.png?v=3'>
-<link rel='apple-touch-icon' sizes='192x192' href='./icon-192.png?v=3'>
+<link rel='manifest' href='./manifest.json?v=32'>
+<link rel='icon' type='image/png' sizes='192x192' href='./icon-192.png?v=32'>
+<link rel='apple-touch-icon' sizes='192x192' href='./icon-192.png?v=32'>
 <title>XLBooster App</title><style>
 :root{--bg:#f1f5f9;--card:#ffffff;--txt:#0f172a;--mut:#64748b;--pri:#2563eb;--brd:#e2e8f0;--chip:#eff6ff}
 body.dark{--bg:#0f172a;--card:#1e293b;--txt:#f8fafc;--mut:#94a3b8;--pri:#3b82f6;--brd:#334155;--chip:#1e3a8a}
@@ -47,7 +47,7 @@ th{background:var(--chip);color:var(--pri);font-weight:700}tr:hover td{backgroun
 .toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:8px 16px;border-radius:999px;font-size:12px;font-weight:600;display:none;z-index:60}
 </style></head><body>
 <div class='hdr'><div class='hdr-top'><div><h1 class='title' id='appTitle'>XLBooster App</h1>
-<div class='sub' id='appSub'>v3.1 | Syncing...</div></div>
+<div class='sub' id='appSub'>v3.2 | Syncing...</div></div>
 <div class='btns'><button class='ibtn' id='btnInstall' onclick='openInstall()'>Install</button>
 <button class='ibtn' onclick='toggleDark()'>Theme</button></div></div></div>
 <div class='wrap'><div class='kpis' id='kpiBox'></div>
@@ -67,7 +67,7 @@ th{background:var(--chip);color:var(--pri);font-weight:700}tr:hover td{backgroun
 <div class='toast' id='toast'></div>
 <script>
 window.onerror=function(m){var el=document.getElementById('appSub');if(el)el.textContent='Error: '+m;};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js?v=31').catch(function(){});}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js?v=32').catch(function(){});}
 var RAW={cols:[],kpis:[],rows:[]},FILT=[],RENDERED=0,CHUNK=60,MODE=(window.innerWidth<760?'cards':'table'),DEFER_PROMPT=null,TIMER=null,CAT_COL=-1,CAT_VAL='';
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();DEFER_PROMPT=e;document.getElementById('btnInstall').textContent='Install App';});
 function esc(s){if(s===null||s===undefined)return '';return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
@@ -84,12 +84,12 @@ function loadData(force){
   safeGetJson('./data.json'+(force?'?t='+Date.now():''),function(d){
     RAW=d;
     document.getElementById('appTitle').textContent=RAW.title||'XLBooster App';
-    document.getElementById('appSub').textContent='v3.1 | '+(RAW.updated||'')+' | '+RAW.rows.length.toLocaleString()+' rows';
+    document.getElementById('appSub').textContent='v3.2 | '+(RAW.updated||'')+' | '+RAW.rows.length.toLocaleString()+' rows';
     document.getElementById('kpiBox').innerHTML=(RAW.kpis||[]).map(function(k){return "<div class='kpi'><div class='kpi-l'>"+esc(k.label)+"</div><div class='kpi-v'>"+esc(k.val)+"</div></div>";}).join('');
     detectCategoryCol();buildChips();applyFilter();
     document.getElementById('perfStat').textContent=(Date.now()-t0)+'ms';
     if(force)showToast('Data Updated!');
-  },function(){document.getElementById('appSub').textContent='v3.1 | Tap Sync to retry';});
+  },function(){document.getElementById('appSub').textContent='v3.2 | Tap Sync to retry';});
 }
 function detectCategoryCol(){
   CAT_COL=-1; if(!RAW.cols||!RAW.rows.length)return;
@@ -158,10 +158,10 @@ function closeModal(){document.getElementById('mBg').style.display='none';}
 function openInstall(){
   if(DEFER_PROMPT){DEFER_PROMPT.prompt();DEFER_PROMPT.userChoice.then(function(){DEFER_PROMPT=null;});return;}
   var u=location.href;
-  document.getElementById('mBody').innerHTML="<div class='m-hdr'><b>XLBooster App Tools (v3.1)</b><button class='vbtn' onclick='closeModal()'>Close</button></div>"+
+  document.getElementById('mBody').innerHTML="<div class='m-hdr'><b>XLBooster App Tools (v3.2)</b><button class='vbtn' onclick='closeModal()'>Close</button></div>"+
   "<div style='margin-bottom:12px'><button class='act' onclick='exportCsv()'>Download CSV</button><button class='act' onclick='syncNow();closeModal()'>Refresh Data</button></div>"+
   "<p style='font-size:13px;line-height:1.5'><b>1. Mobile App (Android):</b> Chrome Menu (&vellip;) &rarr; <b>Install app</b>.<br><br>"+
-  "<b>2. Old Android Phones (Android 7/8):</b> Agar 'Install app' crash de, toh <b>Samsung Internet</b> ya Chrome &rarr; <b>Add to Home screen (Create Shortcut)</b> use karein!<br><br>"+
+  "<b>2. Old Android Phones:</b> Agar Chrome 'Install app' crash de, toh <b>Samsung Internet</b> ya Chrome &rarr; <b>Add to Home screen</b> use karein!<br><br>"+
   "<b>3. Windows PC:</b> Edge/Chrome Address Bar &rarr; <b>Install Icon</b>.<br><br>"+
   "<b>4. APK / EXE:</b> Copy URL &rarr; <a target='_blank' href='https://www.pwabuilder.com'>PWABuilder.com</a>.</p>"+
   "<input class='srch' style='width:100%' value='"+esc(u)+"' readonly onclick='this.select()'>";
