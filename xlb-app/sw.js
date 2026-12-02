@@ -1,4 +1,4 @@
-var CACHE_NAME = 'xlb-pwa-v3';
+var CACHE_NAME = 'xlb-pwa-v31';
 var SHELL = ['./', './index.html', './manifest.json?v=3', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', function(e) {
   e.waitUntil(caches.open(CACHE_NAME).then(function(cache) {
