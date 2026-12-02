@@ -1,0 +1,13 @@
+{
+  "name": "Sales_Data Cloud App",
+  "short_name": "XLB Cloud",
+  "start_url": "/Certificate/xlb-cloud/sales-data/",
+  "scope": "/Certificate/xlb-cloud/sales-data/",
+  "display": "standalone",
+  "background_color": "#0f766e",
+  "theme_color": "#0f766e",
+  "icons": [
+    {"src": "/Certificate/xlb-cloud/sales-data/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/Certificate/xlb-cloud/sales-data/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
